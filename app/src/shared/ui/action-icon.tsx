@@ -27,7 +27,7 @@ export const ActionIcon = ({
                 : 'bg-support-50 text-secondary-800'
             } 
             active:translate-y-0.5
-            p-0.5 w-[34px] h-[34px] rounded ${className}`}
+            p-0.5 shrink-0 w-10 h-10 lg:w-[34px] lg:h-[34px] rounded ${className}`}
         onClick={onClick}
         disabled={disabled}
       >

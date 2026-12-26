@@ -16,7 +16,7 @@ export const AddButton = ({ to, label, state }: Props) => {
       className="
       group
       flex flex-col items-center justify-center gap-1
-      w-[268px] h-[208px]
+      w-full sm:w-[268px] h-[208px]
       rounded-md border-[4px]
       bg-support-50 dark:bg-bead-loop-gray
       border-bead-loop-light-50 dark:border-bead-loop-gray-20

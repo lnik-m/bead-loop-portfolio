@@ -8,7 +8,7 @@
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
     "format": "prettier --write '**/*.{ts,tsx,md}'",
-    "lint": "eslint && tsc --noemit && prettier --check '**/*.{ts,tsx,md,scss}'"
+    "lint": "eslint && react-router typegen && tsc --noemit && prettier --check '**/*.{ts,tsx,md,scss}'"
   },
   "dependencies": {
     "@mantine/core": "^7.9.1",

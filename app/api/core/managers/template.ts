@@ -1,5 +1,6 @@
 import { delay, parseErrorMessage } from 'shared/utils'
 import type { Template, SchemaType } from '../collections/template'
+import { DEMO_TEMPLATES } from './demo-templates'
 
 type TemplateRes = {
   id: Template['id']
@@ -33,6 +34,8 @@ export const NEW_TEMPLATE = {
 
 export class TemplateManager {
   private static readonly STORAGE_KEY = 'bead-loop-templates'
+  private static readonly PROJECTS_STORAGE_KEY = 'bead-loop-projects'
+  private static readonly SEEDED_KEY = 'bead-loop-seeded'
 
   toDto(res: TemplateRes[]): Template[] {
     return res.map(template => ({
@@ -81,6 +84,36 @@ export class TemplateManager {
     }
   }
 
+  // Gives a new user several examples instead of an empty page. Runs once:
+  // deleted examples do not come back, and those who already have any data
+  // in the storage are not considered new
+  private seedDemoTemplates(): void {
+    if (typeof window === 'undefined') return
+
+    try {
+      if (localStorage.getItem(TemplateManager.SEEDED_KEY)) return
+
+      const isNewUser =
+        localStorage.getItem(TemplateManager.STORAGE_KEY) === null &&
+        localStorage.getItem(TemplateManager.PROJECTS_STORAGE_KEY) === null
+
+      if (isNewUser) {
+        console.debug('LS: seed demo templates')
+        this.saveTemplatesToStorage(
+          DEMO_TEMPLATES.map(template => ({
+            ...template,
+            id: crypto.randomUUID(),
+            isPublished: NEW_TEMPLATE['isPublished']
+          }))
+        )
+      }
+      localStorage.setItem(TemplateManager.SEEDED_KEY, 'true')
+    } catch (error) {
+      // Examples are optional, the app must work without them
+      console.error(error)
+    }
+  }
+
   async getById(id: string): Promise<Template> {
     console.debug(`DB: Fetch template with id ${id}`)
     await delay()
@@ -98,6 +131,7 @@ export class TemplateManager {
     console.debug(`DB: Fetch user templates`)
     await delay()
 
+    this.seedDemoTemplates()
     return this.getTemplatesFromStorage() || []
   }
 

@@ -50,6 +50,7 @@ export const TemplateMenu = ({ templateId }: Props) => {
           <Menu.Target>
             <ActionIcon
               variant="subtle"
+              size={40}
               color="#bfbaba"
               onClick={event => {
                 event.preventDefault()

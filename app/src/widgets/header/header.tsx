@@ -15,12 +15,15 @@ export const Header = ({ className }: Props) => {
   return (
     <Flex className={`${className} w-full justify-between items-center`}>
       <Flex className="items-center gap-[0px]">
-        <LogoSvg className="max-h-[42px]" isLight={theme === 'dark'} />
+        <LogoSvg
+          className="max-h-[42px] max-[359px]:w-14"
+          isLight={theme === 'dark'}
+        />
         <Navbar />
       </Flex>
 
       <Flex className="items-center gap-[0px] dark:opacity-70">
-        <Flex className="items-center gap-x-[8px] mr-[12px]">
+        <Flex className="items-center gap-x-0 lg:gap-x-[8px] mr-0 lg:mr-[12px]">
           <ThemeToggle />
           <LangToggle />
         </Flex>
