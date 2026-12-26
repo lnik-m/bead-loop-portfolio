@@ -10,7 +10,7 @@ interface Props {
 export const ProjectPage = ({ project }: Props) => {
   return (
     <ProjectProvider project={project}>
-      <Flex className="grid grid-cols-3 h-full gap-6">
+      <Flex className="grid grid-cols-1 lg:grid-cols-3 lg:h-full gap-6">
         <ProjectArea />
         <ProjectInfo />
       </Flex>

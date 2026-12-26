@@ -16,13 +16,13 @@ export const DashboardSkeleton = ({ hideHeader }: Props) => {
   const renderCards = () => {
     return (
       <Flex className="h-[calc(100vh-100px)] gap-[20px]">
-        <div className="max-w-full overflow-hidden dark:text-bead-loop-light-05 flex-grow p-3">
+        <div className="max-w-full overflow-hidden dark:text-bead-loop-light-05 flex-grow lg:p-3">
           <Flex column>
             <Flex className="max-w-full flex-wrap gap-3" isGap>
               {cards.map(card => (
                 <Flex
                   key={card}
-                  className="w-[268px] h-[208px] gap-0
+                  className="w-full sm:w-[268px] h-[208px] gap-0
                   rounded-md border-[4px]
                   animate-pulse
                 bg-bead-loop-light-50 dark:bg-bead-loop-gray-20
@@ -39,9 +39,9 @@ export const DashboardSkeleton = ({ hideHeader }: Props) => {
   }
   if (hideHeader) return renderCards()
   return (
-    <div className="h-screen px-[70px] overflow-hidden">
+    <div className="h-screen px-4 lg:px-[70px] overflow-hidden">
       <Flex
-        className={`h-[42px] my-[24px] w-full justify-between items-center`}
+        className={`h-[42px] my-[12px] lg:my-[24px] w-full justify-between items-center`}
       >
         <Flex className="items-center gap-[0px]">
           <LogoSvg className="max-h-[42px]" isLight={theme === 'dark'} />

@@ -2,10 +2,10 @@ import { Flex } from 'shared/ui'
 
 export const EditorSkeleton = () => {
   return (
-    <Flex className="grid grid-cols-7 h-full gap-6">
+    <Flex className="grid grid-cols-1 lg:grid-cols-7 lg:h-full gap-6">
       <Flex
         column
-        className="col-span-5 bg-bead-loop-light-50 dark:bg-bead-loop-gray-20 rounded-2xl p-4"
+        className="lg:col-span-5 bg-bead-loop-light-50 dark:bg-bead-loop-gray-20 rounded-2xl p-4"
       >
         <Flex className="justify-between">
           <Flex>
@@ -20,19 +20,13 @@ export const EditorSkeleton = () => {
             <div className="animate-pulse p-0.5 w-[34px] h-[34px] rounded bg-support-50 dark:bg-bead-loop-gray"></div>
           </Flex>
         </Flex>
-        <div
-          className="animate-pulse flex overflow-scroll scroll-m-2 scr bg-white rounded-xl h-full p-3 justify-center items-center"
-          style={{
-            minHeight: 'calc(100vh - 198px)',
-            maxHeight: 'calc(100vh - 198px)'
-          }}
-        ></div>
+        <div className="animate-pulse bg-white rounded-xl h-[60vh] lg:h-[calc(100vh-198px)]"></div>
       </Flex>
       <Flex
         column
-        className="col-span-2
+        className="lg:col-span-2
       bg-bead-loop-light-50 dark:bg-bead-loop-gray-20
-       h-full rounded-2xl p-4 text-[15px] justify-between"
+       lg:h-full rounded-2xl p-4 text-[15px] justify-between"
       >
         <Flex column>
           <div className="animate-pulse p-0.5 w-full h-[60px] rounded bg-support-50 dark:bg-bead-loop-gray"></div>

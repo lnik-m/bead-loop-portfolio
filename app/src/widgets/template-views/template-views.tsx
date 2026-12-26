@@ -36,7 +36,7 @@ export const TemplateViews = ({
           width: canvasWidth,
           height: canvasHeight,
           display: 'block',
-          touchAction: 'none'
+          touchAction: 'manipulation'
         }}
         onClick={handleClick}
       />

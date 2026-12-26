@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Select, TextInput } from '@mantine/core'
-import { useFocusTrap } from '@mantine/hooks'
+import { useFocusTrap, useMediaQuery } from '@mantine/hooks'
 import type { SchemaType } from 'core/collections/template'
 import { routes } from 'app/routes'
 import { useEditor } from 'features/editor'
@@ -49,7 +49,12 @@ export const EditorSettings = ({
       label: text.at(0)?.toUpperCase() + text.slice(1)
     }
   })
-  const focusTrapRef = useFocusTrap(true)
+  // On small screens the settings are below the canvas: focusing the title
+  // would scroll the page down and open the keyboard
+  const isDesktop = useMediaQuery('(min-width: 64em)', false, {
+    getInitialValueInEffect: false
+  })
+  const focusTrapRef = useFocusTrap(isDesktop)
   const [error, setError] = useState('')
 
   const { normalizeValue, normalizeForSchemaType, getLimits, getStep } =
@@ -63,9 +68,9 @@ export const EditorSettings = ({
   return (
     <Flex
       column
-      className="col-span-2
+      className="lg:col-span-2
       bg-bead-loop-light-50 dark:bg-bead-loop-gray-20
-       h-full rounded-2xl p-4 text-[15px] justify-between"
+       lg:h-full rounded-2xl p-4 text-[15px] justify-between"
     >
       <Flex column>
         <TextInput

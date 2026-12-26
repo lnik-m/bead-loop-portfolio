@@ -11,6 +11,7 @@ import { ColorInput } from '@mantine/core'
 import { ActionsMenu, TemplateViews } from 'widgets'
 import { useActionsMenu } from 'features/actions-menu'
 import { useEditor } from 'features/editor'
+import { useCenterScroll } from 'shared/use-center-scroll'
 import { Flex, ActionIcon } from 'shared/ui'
 import { useI18n } from 'features/i18n'
 import { getNewSchema } from './utils'
@@ -35,6 +36,7 @@ export const EditorArea = ({ schemaRef }: Props) => {
   } = useEditor()
   const { scale, rotate, isMoving } = useActionsMenu()
   const nodeRef = useRef(null)
+  useCenterScroll(schemaRef)
 
   const changeBeadColor = useCallback(
     (row: number, column: number) => {
@@ -55,10 +57,10 @@ export const EditorArea = ({ schemaRef }: Props) => {
   return (
     <Flex
       column
-      className="col-span-5 bg-bead-loop-light-50 dark:bg-bead-loop-gray-20 rounded-2xl p-4"
+      className="lg:col-span-5 bg-bead-loop-light-50 dark:bg-bead-loop-gray-20 rounded-2xl p-3 lg:p-4"
     >
-      <Flex className="justify-between">
-        <Flex>
+      <Flex className="flex-wrap lg:justify-between">
+        <Flex className="max-lg:contents">
           <ActionIcon isActive={isEraser} onClick={erase}>
             <IconEraser />
           </ActionIcon>
@@ -67,7 +69,7 @@ export const EditorArea = ({ schemaRef }: Props) => {
           </ActionIcon>
           <ColorInput
             size="sm"
-            className="max-w-36"
+            className="max-w-40 lg:max-w-36 shrink-0"
             defaultValue={currentColor}
             onChangeEnd={updateColor}
             disabled={isEraser}
@@ -101,12 +103,8 @@ export const EditorArea = ({ schemaRef }: Props) => {
       </Flex>
       <div
         ref={schemaRef}
-        className="flex overflow-scroll scroll-m-2 scr bg-white rounded-xl h-full p-3 justify-center items-center"
-        style={{
-          minHeight: 'calc(100vh - 198px)',
-          maxHeight: 'calc(100vh - 198px)',
-          cursor: isMoving ? 'default' : 'crosshair'
-        }}
+        className="flex overflow-scroll scroll-m-2 scr bg-white rounded-xl h-[60vh] lg:h-[calc(100vh-198px)] p-3 justify-center-safe items-center-safe"
+        style={{ cursor: isMoving ? 'default' : 'crosshair' }}
       >
         <Draggable nodeRef={nodeRef} disabled={!isMoving}>
           <div ref={nodeRef}>

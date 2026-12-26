@@ -14,7 +14,7 @@ export const TemplateCard = ({ template }: Props) => {
   const { localize } = useI18n()
   return (
     <Flex
-      className="w-[268px] h-[208px] gap-0
+      className="w-full sm:w-[268px] h-[208px] gap-0
       rounded-md border-[4px]
     bg-bead-loop-light-50 dark:bg-bead-loop-gray-20
     border-bead-loop-light-50 dark:border-bead-loop-gray-20"

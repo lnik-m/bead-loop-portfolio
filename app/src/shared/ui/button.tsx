@@ -41,7 +41,7 @@ export const Button = ({
       <button
         className={`flex justify-center items-center gap-1 flex-nowrap
          text-bold text-bead-loop-light-05 ${colors}
-         p-2 rounded
+         min-h-10 p-2 rounded
          active:translate-y-0.5 group/tooltip
          disabled:cursor-not-allowed
          disabled:translate-y-0

@@ -10,5 +10,12 @@ export const LangToggle = () => {
     })()
     changeLocale(newLocale)
   }
-  return <button onClick={handleChangeLocale}>{locale.toUpperCase()}</button>
+  return (
+    <button
+      onClick={handleChangeLocale}
+      className="flex items-center justify-center min-w-10 h-10 lg:min-w-0 lg:h-auto"
+    >
+      {locale.toUpperCase()}
+    </button>
+  )
 }

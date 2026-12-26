@@ -17,7 +17,7 @@ export const NavbarLink = ({
   return (
     <Link
       to={route}
-      className={`${
+      className={`flex items-center h-10 lg:h-auto ${
         pathname.includes(route) ? 'opacity-100 font-medium' : 'opacity-70'
       }`}
     >

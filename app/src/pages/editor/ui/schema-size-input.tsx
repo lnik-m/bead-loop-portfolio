@@ -46,6 +46,7 @@ export const SchemaSizeInput = ({
       min={min}
       max={max}
       step={step}
+      classNames={{ controls: 'max-lg:hidden!' }}
       label={localize(`editor.labels.${dimension}`)}
       value={displayValue}
       onChange={v => {

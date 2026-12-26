@@ -31,7 +31,7 @@ export const Navbar = ({ className }: Props) => {
   }, [localize])
 
   return (
-    <Flex className={`gap-x-5 ${className}`}>
+    <Flex className={`gap-x-3 sm:gap-x-5 max-[359px]:text-sm ${className}`}>
       {navbarItems.map(({ route, text, icon }, i) => (
         <NavbarLink key={`${route}-${i}`} route={route} icon={icon}>
           {text}

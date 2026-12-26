@@ -41,6 +41,7 @@ export const ProjectMenu = ({ projectId }: Props) => {
           <Menu.Target>
             <ActionIcon
               variant="subtle"
+              size={40}
               color="#bfbaba"
               onClick={event => {
                 event.preventDefault()
