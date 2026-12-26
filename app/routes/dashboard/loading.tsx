@@ -1,7 +1,5 @@
 import { LogoSvg } from 'shared/assets'
 
-import { useLocation } from 'react-router'
-import { routes } from 'app/routes'
 import { useTheme } from 'features/theme'
 import { Flex } from 'shared/ui'
 
@@ -9,20 +7,15 @@ interface Props {
   hideHeader?: boolean
 }
 
+// Must not depend on the url: it is prerendered once for all routes
 export const DashboardSkeleton = ({ hideHeader }: Props) => {
   const { theme } = useTheme()
-  const { pathname } = useLocation()
-  const fullScreenPage =
-    pathname.includes(routes.editTemplate) || pathname.includes(routes.project)
 
   const cards = Array.from({ length: 7 }, (_, i) => i)
 
   const renderCards = () => {
     return (
-      <Flex
-        className={`min-h-[calc(100vh-100px)] gap-[20px]
-          ${fullScreenPage ? 'max-h-[calc(100vh-100px)]' : ''}`}
-      >
+      <Flex className="h-[calc(100vh-100px)] gap-[20px]">
         <div className="max-w-full overflow-hidden dark:text-bead-loop-light-05 flex-grow p-3">
           <Flex column>
             <Flex className="max-w-full flex-wrap gap-3" isGap>
@@ -46,10 +39,7 @@ export const DashboardSkeleton = ({ hideHeader }: Props) => {
   }
   if (hideHeader) return renderCards()
   return (
-    <div
-      className={`h-screen px-[70px] 
-        ${fullScreenPage ? 'overflow-hidden' : ''}`}
-    >
+    <div className="h-screen px-[70px] overflow-hidden">
       <Flex
         className={`h-[42px] my-[24px] w-full justify-between items-center`}
       >
